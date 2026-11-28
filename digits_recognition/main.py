@@ -1,15 +1,15 @@
-import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 from sklearn.model_selection import train_test_split
+
 train_data = pd.read_csv("/kaggle/input/competitions/digit-recognizer/train.csv")
 X = np.array(train_data.drop("label", axis=1))
 y = np.array(train_data["label"])
 image = X[0]
 
 normalized_X = X / 255.0
-print(normalized_X.min())
-print(normalized_X.max())
+
 X_train, X_val, y_train, y_val = train_test_split(
     normalized_X,
     y,
@@ -31,14 +31,11 @@ def softmax(Z):
 A2 = softmax(Z2)
 prediction = np.argmax(A2)
 actual_digit = y[0]
-print("Predicted Digit:", prediction)
-print("Actual Digit:", actual_digit)
+
 
 correct_probabilty = A2[0, actual_digit]
-print(correct_probabilty)
 
 loss = -np.log(correct_probabilty)
-print("Loss:", loss)
 
 learning_rate = 0.01
 y_true = np.zeros((1,10))
