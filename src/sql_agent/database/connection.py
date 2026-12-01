@@ -23,9 +23,9 @@ def test_connection():
 
 def create_tables():
     from sql_agent.database import (
-        Account,
-        Card,
         Customer,
+        Card,
+        Account,
         Loan,
         LoanPayment,
         Transaction,

@@ -21,7 +21,7 @@ class Account(Base):
         Integer, primary_key=True
     )
     customer_id: Mapped[int] = mapped_column(
-        ForeignKey("customers.customer_id"), nullable=False
+        ForeignKey("customer.customer_id"), nullable=False
     )
     account_number: Mapped[str] = mapped_column(
         String(20), unique=True, nullable=False
