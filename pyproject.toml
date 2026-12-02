@@ -1,7 +1,7 @@
 [project]
 name = "sql-agent"
 version = "0.1.0"
-description = "Add your description here"
+description = "AI-powered SQL agent for querying a banking database using natural language"
 readme = "README.md"
 authors = [
     { name = "Kanchan Basnet", email = "kanchanbasnet.dev@gmail.com" }
