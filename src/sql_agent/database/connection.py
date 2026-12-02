@@ -9,7 +9,10 @@ load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
-engine = create_engine(DATABASE_URL)
+if not DATABASE_URL:
+    raise ValueError("Database URL is not configured.")
+
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 
 
 def test_connection():
@@ -22,12 +25,12 @@ def test_connection():
 
 
 def create_tables():
-    from sql_agent.database import (
+    from sql_agent.database import (  # noqa: I001
         Customer,
         Card,
         Account,
         Loan,
-        LoanPayment,
+        LoanPayment, 
         Transaction,
     )
 
