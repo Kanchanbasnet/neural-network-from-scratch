@@ -34,5 +34,27 @@ def get_database_schema():
     return schema
 
 
-if __name__ == "__main__":
-    get_database_schema()
+def format_database_schema() -> str:
+    formatted_schema = ""
+    schema = get_database_schema()
+
+    for table, details in schema.items():
+        formatted_schema += f"\nTable: {table}\n"
+
+        for column in details["columns"]:
+            formatted_schema += f"- {column['name']}: {column['type']}"
+
+            if column["primary_key"]:
+                formatted_schema += " (Primary Key)"
+
+            formatted_schema += "\n"
+
+        for fk in details["foreign_keys"]:
+            formatted_schema += (
+                f"- Foreign Key: {fk['columns']} "
+                f"-> {fk['referred_table']}.{fk['referred_columns']}\n"
+            )
+
+    return formatted_schema
+
+
