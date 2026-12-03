@@ -8,11 +8,16 @@ from sql_agent.database.base import Base
 load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
+READONLY_DATABASE_URL = os.getenv("READONLY_DATABASE_URL")
 
 if not DATABASE_URL:
     raise ValueError("Database URL is not configured.")
 
+if not READONLY_DATABASE_URL:
+    raise ValueError("Read-only database URL is not configured.")
+
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+readonly_engine = create_engine(READONLY_DATABASE_URL, pool_pre_ping=True)
 
 
 def test_connection():

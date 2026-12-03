@@ -1,6 +1,7 @@
-from database.connection import test_connection, create_tables
+from fastapi import FastAPI
 
-test_connection()
-create_tables()
+from sql_agent.api.routes.health import router as health_router
 
+app = FastAPI()
 
+app.include_router(health_router)
