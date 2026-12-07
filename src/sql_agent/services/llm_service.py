@@ -3,7 +3,6 @@ import os
 from dotenv import load_dotenv
 from groq import Groq
 
-
 load_dotenv()
 
 
@@ -19,7 +18,7 @@ if not GROQ_MODEL:
 
 client = Groq(api_key=GROQ_API_KEY)
 
-def get_response(schema):
+def get_sql_response(question: str, schema: str):
     response = client.chat.completions.create(
         model=GROQ_MODEL,
         messages= [
@@ -46,18 +45,40 @@ def get_response(schema):
             },
             {
                 'role': 'user',
-                'content': 'Show me the top 5 customers by total account balance.',
+                'content': question,
             }
         ]
     )
     
     return response.choices[0].message.content
 
-if __name__ == "__main__":
-    from sql_agent.services.schema_service import format_database_schema
-    schema = format_database_schema()
-    response = get_response(schema)
-    print("generated SQL:")
-    print(response)
-    
+
+def explain_result(question: str, result: list) -> str:
+    response = client.chat.completions.create(
+        model=GROQ_MODEL,
+        messages=[
+            {
+                "role": "system",
+                "content": """
+                You are an assistant for a banking database.
+                Your job is to explain SQL query results clearly.
+                Answer the user's question using only the provided database results.
+                Do not invent information.
+                """
+            },
+            {
+                "role": "user",
+                "content": f"""
+                Original question: {question}
+
+                Database results: {result}
+
+                Explain these results.
+                """
+            }
+        ],
+        temperature=0,
+    )
+
+    return response.choices[0].message.content.strip()
 

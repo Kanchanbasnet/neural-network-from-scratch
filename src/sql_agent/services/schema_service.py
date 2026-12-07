@@ -34,9 +34,8 @@ def get_database_schema():
     return schema
 
 
-def format_database_schema() -> str:
+def format_database_schema(schema) -> str:
     formatted_schema = ""
-    schema = get_database_schema()
 
     for table, details in schema.items():
         formatted_schema += f"\nTable: {table}\n"
