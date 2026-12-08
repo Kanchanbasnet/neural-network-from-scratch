@@ -27,7 +27,7 @@ Python, FastAPI, LangGraph, Groq, PostgreSQL, SQLAlchemy, SQLGlot, Streamlit
 ### Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone git@github.com:Kanchanbasnet/sql-agent.git
 cd sql-agent
 ```
 
