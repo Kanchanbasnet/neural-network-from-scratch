@@ -1,0 +1,23 @@
+- id: count_customers
+  question: How many customers are there?
+  golden_sql: SELECT COUNT(*) FROM customer;
+
+- id: frozen_accounts
+  question: How many accounts are frozen?
+  golden_sql: SELECT COUNT(*) FROM accounts WHERE status = 'frozen';
+
+- id: defaulted_loan_customers
+  question: Which customers have a defaulted loan?
+  golden_sql: >
+    SELECT DISTINCT c.customer_id FROM customer c
+    JOIN loans l ON l.customer_id = c.customer_id
+    WHERE l.status = 'defaulted';
+
+- id: balance_by_type
+  question: What is the total balance per account type?
+  golden_sql: >
+    SELECT account_type, SUM(balance) FROM accounts GROUP BY account_type;
+    
+- id: unanswerable_color
+  question: What is each customer's favorite color?
+  expect_cannot_answer: true
