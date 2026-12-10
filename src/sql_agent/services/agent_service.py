@@ -50,7 +50,6 @@ def execute_sql_node(state: AgentState):
     try:
         return {"result": execute_sql(state["sql"]), "error": None}
     except Exception as e:
-        print(f"Error: {e}")
         return {"error": str(e)}
 
 
